@@ -91,9 +91,9 @@ h1, h2, h3, .logo a {
 
 .search-container input:focus {
     outline: none;
-    border-color: var(--primary);
+    border-color: var(--gold);
     background-color: var(--white);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
 }
 
 .search-icon {
@@ -549,7 +549,79 @@ h1, h2, h3, .logo a {
 .loader {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 3rem;
-    font-weight: 600;
+    padding: 4rem;
+    font-weight: 500;
     color: var(--text-muted);
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.loader::before {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f0f0f0;
+    border-top: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.55, 0.25, 0.25, 0.8) infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-dark);
+    background: transparent;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.qty-btn:hover {
+    background: var(--accent-dark);
+    color: white;
+}
+
+.qty-value {
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.cart-item-subtotal {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.cart-item-subtotal p {
+    font-weight: 700;
+    color: var(--primary);
 }

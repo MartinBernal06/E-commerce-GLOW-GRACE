@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduStore | Mi Carrito</title>
+    <title>GLOW & GRACE | Mi Carrito</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
@@ -71,9 +72,28 @@
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2024 - Práctica de Desarrollo Web Front-End</p>
+            <p>&copy; 2026 - Práctica de Desarrollo Web Front-End</p>
         </div>
     </footer>
+
+    <!-- Overlay & Modal de Éxito de Compra -->
+    <div class="overlay" id="checkout-overlay"></div>
+    <div class="modal" id="checkout-success-modal">
+        <div class="modal-content" style="text-align: center;">
+            <div class="success-icon-wrapper" style="margin-bottom: 1.5rem;">
+                <i data-lucide="check-circle" style="width: 64px; height: 64px; color: var(--gold); display: inline-block;"></i>
+            </div>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem; color: var(--primary); font-size: 1.8rem;">¡Compra Confirmada!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Tu pedido ha sido procesado con éxito. Hemos enviado un correo de confirmación con los detalles de tu envío.</p>
+            <div class="modal-summary" style="background: #fcfcfc; border: 1px solid #f0f0f0; padding: 1.2rem; margin-bottom: 2rem; border-radius: 8px;">
+                <p style="font-weight: 600; color: var(--text-main); font-size: 0.9rem; margin-bottom: 0.5rem;">ID de Compra: <span id="modal-transaction-id" style="font-weight: 400; color: var(--text-muted);">#000</span></p>
+                <p style="font-weight: 600; color: var(--text-main); font-size: 0.9rem;">Total de Productos: <span id="modal-products-count" style="font-weight: 400; color: var(--text-muted);">0</span></p>
+            </div>
+            <button class="btn-primary full-width" id="modal-close-btn">Volver a la Tienda</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/pages/cart.js"></script>
 
     <script>
         lucide.createIcons();
